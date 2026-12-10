@@ -112,3 +112,14 @@ class SeverityCalculate(BaseModel):
     image_height: int = Field(gt=0)
 
     total_damages: int = Field(default=1, ge=1)
+
+
+class GPSSynchronize(BaseModel):
+
+    detection_id: int = Field(gt=0)
+
+    max_time_difference: float = Field(
+        default=3.0,
+        gt=0,
+        le=30
+    )
