@@ -1,7 +1,10 @@
 
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+
 from sqlalchemy import inspect
 
 from backend.database import engine, Base
@@ -11,8 +14,16 @@ from backend.routes import (
     media,
     detections,
     severity,
-    gps
+    gps,
+    upload
 )
+
+
+BASE_DIR = Path(__file__).resolve().parents[1]
+
+UPLOAD_DIR = BASE_DIR / "uploads"
+
+UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 
 @asynccontextmanager
@@ -33,7 +44,7 @@ app = FastAPI(
 )
 
 
-# Register API routes
+# Register APIs
 
 app.include_router(media.router)
 
@@ -42,6 +53,17 @@ app.include_router(detections.router)
 app.include_router(severity.router)
 
 app.include_router(gps.router)
+
+app.include_router(upload.router)
+
+
+# Serve uploaded files
+
+app.mount(
+    "/uploads",
+    StaticFiles(directory=str(UPLOAD_DIR)),
+    name="uploads"
+)
 
 
 @app.get("/")
