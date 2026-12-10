@@ -101,3 +101,14 @@ class GPSResponse(GPSCreate):
     id: int
 
     model_config = ConfigDict(from_attributes=True)
+
+
+class SeverityCalculate(BaseModel):
+
+    detection_id: int = Field(gt=0)
+
+    image_width: int = Field(gt=0)
+
+    image_height: int = Field(gt=0)
+
+    total_damages: int = Field(default=1, ge=1)
