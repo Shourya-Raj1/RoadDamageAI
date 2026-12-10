@@ -5,6 +5,9 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
+from backend.routes import geo_map
+from fastapi.responses import FileResponse
+
 from sqlalchemy import inspect
 
 from backend.database import engine, Base
@@ -56,6 +59,8 @@ app.include_router(gps.router)
 
 app.include_router(upload.router)
 
+app.include_router(geo_map.router)
+
 
 # Serve uploaded files
 
@@ -92,3 +97,11 @@ def database_status():
         "total_tables": len(tables),
         "tables": tables
     }
+
+@app.get("/dashboard/map", include_in_schema=False)
+def show_damage_map():
+
+    return FileResponse(
+        BASE_DIR / "templates" / "map.html",
+        media_type="text/html"
+    )

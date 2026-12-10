@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>RoadDamageAI | Geo Map</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+    </script>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        header {
+            background: #0f172a;
+            color: white;
+            padding: 22px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        header p {
+            color: #94a3b8;
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 1600px;
+            margin: auto;
+        }
+
+        .statistics {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        .card h2 {
+            font-size: 30px;
+            margin: 10px 0 0;
+        }
+
+        .low { color: #16a34a; }
+        .medium { color: #ca8a04; }
+        .high { color: #dc2626; }
+        .unknown { color: #64748b; }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        select, button {
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 14px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: default;
+        }
+
+        #map {
+            height: 65vh;
+            min-height: 350px;
+            width: 100%;
+            border-radius: 12px;
+        }
+
+        .legend {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            line-height: 25px;
+        }
+
+        .legend span {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        #status {
+            margin: 12px 0;
+            color: #475569;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>RoadDamageAI</h1>
+    <p>Intelligent Road Damage Monitoring System</p>
+</header>
+
+<div class="container">
+
+    <div class="statistics">
+
+        <div class="card">
+            Total Mapped
+            <h2 id="total">0</h2>
+        </div>
+
+        <div class="card low">
+            Low Severity
+            <h2 id="low">0</h2>
+        </div>
+
+        <div class="card medium">
+            Medium Severity
+            <h2 id="medium">0</h2>
+        </div>
+
+        <div class="card high">
+            High Severity
+            <h2 id="high">0</h2>
+        </div>
+
+        <div class="card unknown">
+            Unknown Severity
+            <h2 id="unknown">0</h2>
+        </div>
+
+    </div>
+
+    <div class="controls">
+
+        <select id="severityFilter">
+            <option value="">All Severity Levels</option>
+            <option value="Low">Low Severity</option>
+            <option value="Medium">Medium Severity</option>
+            <option value="High">High Severity</option>
+        </select>
+
+        <button id="refreshButton">Refresh Map</button>
+
+    </div>
+
+    <div id="status">Loading map data...</div>
+
+    <div id="map"></div>
+
+</div>
+
+<script>
+
+    // Initialize map with a default view of India
+    const map = L.map("map").setView(
+        [22.5, 79.0],
+        5
+    );
+
+    L.tileLayer(
+        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            maxZoom: 19,
+            attribution:
+                '&copy; <a href="https://www.openstreetmap.org/copyright">' +
+                'OpenStreetMap</a> contributors'
+        }
+    ).addTo(map);
+
+
+    let damageLayer = null;
+
+    function getColor(severity) {
+
+        const colors = {
+            Low: "#16a34a",
+            Medium: "#eab308",
+            High: "#dc2626",
+            Unknown: "#64748b"
+        };
+
+        return colors[severity] || colors.Unknown;
+    }
+
+
+    // Safely create popup content
+    function createPopup(properties) {
+
+        const popup = document.createElement("div");
+
+        const details = [
+            ["Detection ID", properties.detection_id],
+            ["Damage", properties.damage_type],
+            ["Severity", properties.severity_level],
+            ["Confidence",
+                (properties.confidence * 100).toFixed(1) + "%"],
+            ["Severity score",
+                properties.severity_score ?? "Not calculated"],
+            ["Frame time",
+                (properties.frame_timestamp ?? 0) + " seconds"]
+        ];
+
+        details.forEach(([label, value]) => {
+
+            const line = document.createElement("p");
+
+            const title = document.createElement("strong");
+
+            title.textContent = label + ": ";
+
+            line.appendChild(title);
+
+            line.appendChild(
+                document.createTextNode(String(value))
+            );
+
+            popup.appendChild(line);
+
+        });
+
+        return popup;
+    }
+
+
+    async function loadStatistics() {
+
+        const response = await fetch("/map/statistics");
+
+        if (!response.ok) {
+            throw new Error("Statistics API failed");
+        }
+
+        const stats = await response.json();
+
+        document.getElementById("total").textContent =
+            stats.total_detections;
+
+        document.getElementById("low").textContent =
+            stats.low;
+
+        document.getElementById("medium").textContent =
+            stats.medium;
+
+        document.getElementById("high").textContent =
+            stats.high;
+
+        document.getElementById("unknown").textContent =
+            stats.unknown;
+    }
+
+
+    async function loadMap() {
+
+        const status = document.getElementById("status");
+
+        const button =
+            document.getElementById("refreshButton");
+
+        button.disabled = true;
+
+        status.textContent = "Loading map data...";
+
+        try {
+
+            const severity =
+                document.getElementById(
+                    "severityFilter"
+                ).value;
+
+            let url = "/map/detections";
+
+            if (severity) {
+                url += "?severity=" +
+                    encodeURIComponent(severity);
+            }
+
+            const response = await fetch(url);
+
+            if (!response.ok) {
+                throw new Error("Map API failed");
+            }
+
+            const data = await response.json();
+
+            if (damageLayer) {
+                map.removeLayer(damageLayer);
+            }
+
+            damageLayer = L.geoJSON(data, {
+
+                pointToLayer: function(feature, latlng) {
+
+                    return L.circleMarker(latlng, {
+                        radius: 9,
+                        fillColor: getColor(
+                            feature.properties.severity_level
+                        ),
+                        color: "#ffffff",
+                        weight: 2,
+                        fillOpacity: 0.9
+                    });
+                },
+
+                onEachFeature: function(feature, layer) {
+
+                    layer.bindPopup(
+                        createPopup(feature.properties)
+                    );
+                }
+
+            }).addTo(map);
+
+            if (damageLayer.getBounds().isValid()) {
+
+                map.fitBounds(
+                    damageLayer.getBounds(),
+                    {
+                        padding: [40, 40],
+                        maxZoom: 16
+                    }
+                );
+            }
+
+            status.textContent =
+                "Showing " + data.features.length +
+                " mapped detections.";
+
+            await loadStatistics();
+
+        } catch (error) {
+
+            status.textContent =
+                "Unable to load data: " + error.message;
+
+        } finally {
+
+            button.disabled = false;
+        }
+    }
+
+
+    // Map legend
+    const legend = L.control({
+        position: "bottomright"
+    });
+
+    legend.onAdd = function() {
+
+        const div = L.DomUtil.create("div", "legend");
+
+        div.innerHTML = `
+            <strong>Severity Levels</strong><br>
+            <span style="background:#16a34a"></span>Low<br>
+            <span style="background:#eab308"></span>Medium<br>
+            <span style="background:#dc2626"></span>High<br>
+            <span style="background:#64748b"></span>Unknown
+        `;
+
+        return div;
+    };
+
+    legend.addTo(map);
+
+    document.getElementById("refreshButton")
+        .addEventListener("click", loadMap);
+
+    document.getElementById("severityFilter")
+        .addEventListener("change", loadMap);
+
+    loadMap();
+
+</script>
+
+</body>
+
+</html>
