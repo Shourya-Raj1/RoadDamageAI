@@ -1,0 +1,67 @@
+{
+    "model": "RoadDamageAI_Final.pt",
+    "architecture": "YOLO11s",
+    "evaluation_split": "test",
+    "image_size": 640,
+    "metrics": {
+        "Precision (%)": 64.91594079093076,
+        "Recall (%)": 57.47827102794949,
+        "mAP50 (%)": 61.19108003655478,
+        "mAP75 (%)": 31.67590568948916,
+        "mAP50-95 (%)": 33.36871637462795
+    },
+    "classwise_metrics": [
+        {
+            "Class ID": 0,
+            "Damage Type": "Longitudinal Crack",
+            "Precision (%)": 63.21328763725991,
+            "Recall (%)": 54.68147108785671,
+            "F1 (%)": 58.638663799543366,
+            "mAP50 (%)": 57.63501134401652,
+            "mAP50-95 (%)": 32.798896957383825
+        },
+        {
+            "Class ID": 1,
+            "Damage Type": "Transverse Crack",
+            "Precision (%)": 59.92807967933681,
+            "Recall (%)": 55.223880597014926,
+            "F1 (%)": 57.479891938925896,
+            "mAP50 (%)": 55.69453474498302,
+            "mAP50-95 (%)": 28.106842309427314
+        },
+        {
+            "Class ID": 2,
+            "Damage Type": "Alligator Crack",
+            "Precision (%)": 68.54162476332004,
+            "Recall (%)": 60.37735849056604,
+            "F1 (%)": 64.20097561134135,
+            "mAP50 (%)": 66.87612056253772,
+            "mAP50-95 (%)": 35.58624856750136
+        },
+        {
+            "Class ID": 3,
+            "Damage Type": "Other Road Damage",
+            "Precision (%)": 67.5437728006921,
+            "Recall (%)": 74.7321991178324,
+            "F1 (%)": 70.95639003614129,
+            "mAP50 (%)": 75.03312282749172,
+            "mAP50-95 (%)": 46.946903192804434
+        },
+        {
+            "Class ID": 4,
+            "Damage Type": "Pothole",
+            "Precision (%)": 65.35293907404498,
+            "Recall (%)": 42.37644584647739,
+            "F1 (%)": 51.414482420419525,
+            "mAP50 (%)": 50.71661070374495,
+            "mAP50-95 (%)": 23.40469084602282
+        }
+    ],
+    "speed_ms_per_image": {
+        "preprocess": 0.878167019800584,
+        "inference": 9.733034473776538,
+        "loss": 0.003218999652526362,
+        "postprocess": 1.0006736193130727
+    },
+    "results_directory": "C:\\Projects\\RoadDamageAI\\runs\\RoadDamageAI_Final_Test"
+}

@@ -12,3 +12,21 @@ runs/
 *.zip
 *.db
 node_modules/
+
+# AI and ML files
+.venv/
+venv/
+datasets/
+runs/
+outputs/
+backup/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.db
+*.mp4
+*.avi
+*.pt
+models/external/
+

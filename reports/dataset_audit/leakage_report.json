@@ -1,0 +1,18 @@
+{
+    "unique_image_hashes": 38384,
+    "cross_split_duplicate_groups": 0,
+    "within_split_duplicate_groups": 1,
+    "cross_split_duplicates": [],
+    "within_split_duplicates": [
+        [
+            {
+                "split": "train",
+                "file": "C:\\Projects\\RoadDamageAI\\datasets\\RDD_SPLIT\\train\\images\\United_States_001623.jpg"
+            },
+            {
+                "split": "train",
+                "file": "C:\\Projects\\RoadDamageAI\\datasets\\RDD_SPLIT\\train\\images\\United_States_003917.jpg"
+            }
+        ]
+    ]
+}

@@ -1,0 +1,125 @@
+{
+    "train": {
+        "images": 26869,
+        "label_files": 26869,
+        "class_counts": {
+            "1": 8386,
+            "0": 18201,
+            "2": 7526,
+            "3": 7552,
+            "4": 4628
+        },
+        "image_resolutions": {
+            "512x512": 3051,
+            "600x600": 9161,
+            "720x720": 5368,
+            "1024x1024": 111,
+            "1080x1080": 36,
+            "540x540": 86,
+            "3650x2044": 656,
+            "3643x2041": 2032,
+            "4040x2035": 3020,
+            "640x640": 3348
+        },
+        "country_counts": {
+            "China": 3051,
+            "Czech": 1962,
+            "India": 5368,
+            "Japan": 7432,
+            "Norway": 5708,
+            "United": 3348
+        },
+        "box_sizes": {
+            "Medium": 20524,
+            "Small": 18791,
+            "Large": 6978
+        },
+        "invalid_labels": 1,
+        "duplicate_labels": 2,
+        "background_images": 8097,
+        "missing_labels": 0,
+        "corrupted_images": 0
+    },
+    "val": {
+        "images": 5758,
+        "label_files": 5758,
+        "class_counts": {
+            "1": 1769,
+            "2": 1553,
+            "0": 3890,
+            "3": 1563,
+            "4": 965
+        },
+        "image_resolutions": {
+            "512x512": 645,
+            "600x600": 1934,
+            "720x720": 1172,
+            "1024x1024": 18,
+            "1080x1080": 6,
+            "540x540": 23,
+            "4040x2035": 691,
+            "3650x2044": 136,
+            "3643x2041": 429,
+            "640x640": 704
+        },
+        "country_counts": {
+            "China": 645,
+            "Czech": 431,
+            "India": 1172,
+            "Japan": 1550,
+            "Norway": 1256,
+            "United": 704
+        },
+        "box_sizes": {
+            "Small": 3975,
+            "Large": 1472,
+            "Medium": 4293
+        },
+        "invalid_labels": 0,
+        "duplicate_labels": 1,
+        "background_images": 1837,
+        "missing_labels": 0,
+        "corrupted_images": 0
+    },
+    "test": {
+        "images": 5758,
+        "label_files": 5758,
+        "class_counts": {
+            "1": 1675,
+            "0": 3925,
+            "2": 1537,
+            "3": 1587,
+            "4": 951
+        },
+        "image_resolutions": {
+            "512x512": 682,
+            "600x600": 1921,
+            "720x720": 1166,
+            "1080x1080": 6,
+            "540x540": 15,
+            "1024x1024": 18,
+            "3643x2041": 435,
+            "3650x2044": 131,
+            "4040x2035": 631,
+            "640x640": 753
+        },
+        "country_counts": {
+            "China": 682,
+            "Czech": 436,
+            "India": 1166,
+            "Japan": 1524,
+            "Norway": 1197,
+            "United": 753
+        },
+        "box_sizes": {
+            "Large": 1501,
+            "Medium": 4366,
+            "Small": 3808
+        },
+        "invalid_labels": 0,
+        "duplicate_labels": 0,
+        "background_images": 1790,
+        "missing_labels": 0,
+        "corrupted_images": 0
+    }
+}

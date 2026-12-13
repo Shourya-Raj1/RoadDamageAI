@@ -1,0 +1,14 @@
+path: C:/Projects/RoadDamageAI/datasets/RDD_SPLIT
+
+train: train/images
+val: val/images
+test: test/images
+
+nc: 5
+
+names:
+  0: Class_0
+  1: Class_1
+  2: Class_2
+  3: Class_3
+  4: Class_4

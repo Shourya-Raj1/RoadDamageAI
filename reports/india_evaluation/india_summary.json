@@ -1,0 +1,66 @@
+{
+    "model": "RoadDamageAI_Final.pt",
+    "country": "India",
+    "overall_metrics": {
+        "Images": 1166,
+        "Damage Instances": 1168,
+        "Precision (%)": 43.81252437162864,
+        "Recall (%)": 37.3954659953062,
+        "mAP50 (%)": 38.66118599108182,
+        "mAP75 (%)": 14.058634221285196,
+        "mAP50-95 (%)": 17.7805112894091
+    },
+    "classwise_metrics": [
+        {
+            "Class ID": 0,
+            "Damage Type": "Longitudinal Crack",
+            "Instances": 229,
+            "Precision (%)": 51.962133824394186,
+            "Recall (%)": 36.681222707423586,
+            "F1 (%)": 43.00456746538916,
+            "mAP50 (%)": 35.182570862022516,
+            "mAP50-95 (%)": 16.331991804751347
+        },
+        {
+            "Class ID": 1,
+            "Damage Type": "Transverse Crack",
+            "Instances": 7,
+            "Precision (%)": 0.0,
+            "Recall (%)": 0.0,
+            "F1 (%)": 0,
+            "mAP50 (%)": 7.54229882585881,
+            "mAP50-95 (%)": 3.5132787329105097
+        },
+        {
+            "Class ID": 2,
+            "Damage Type": "Alligator Crack",
+            "Instances": 286,
+            "Precision (%)": 62.53481758037081,
+            "Recall (%)": 59.79020979020979,
+            "F1 (%)": 61.13172328988335,
+            "mAP50 (%)": 62.845303042022536,
+            "mAP50-95 (%)": 29.251597299886996
+        },
+        {
+            "Class ID": 3,
+            "Damage Type": "Other Road Damage",
+            "Instances": 201,
+            "Precision (%)": 46.2095313270371,
+            "Recall (%)": 48.258706467661696,
+            "F1 (%)": 47.21189386777871,
+            "mAP50 (%)": 41.237677312465934,
+            "mAP50-95 (%)": 21.01028359458948
+        },
+        {
+            "Class ID": 4,
+            "Damage Type": "Pothole",
+            "Instances": 445,
+            "Precision (%)": 58.35613912634112,
+            "Recall (%)": 42.247191011235955,
+            "F1 (%)": 49.011955230057154,
+            "mAP50 (%)": 46.49807991303931,
+            "mAP50-95 (%)": 18.795405014907175
+        }
+    ],
+    "results_directory": "C:\\Projects\\RoadDamageAI\\runs\\RoadDamageAI_India_Test"
+}

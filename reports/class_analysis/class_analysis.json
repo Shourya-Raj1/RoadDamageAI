@@ -1,0 +1,52 @@
+{
+    "Class_0": {
+        "instances": 18201,
+        "unique_images": 9457,
+        "small_objects": 8421,
+        "medium_objects": 8706,
+        "large_objects": 1074,
+        "small_objects_percent": 46.26668864348113,
+        "mean_area_percent": 2.595795448347091,
+        "median_area_percent": 1.153575
+    },
+    "Class_1": {
+        "instances": 8386,
+        "unique_images": 5433,
+        "small_objects": 3980,
+        "medium_objects": 4085,
+        "large_objects": 321,
+        "small_objects_percent": 47.46005246839972,
+        "mean_area_percent": 2.095605809635488,
+        "median_area_percent": 1.0659195190500002
+    },
+    "Class_2": {
+        "instances": 7526,
+        "unique_images": 5976,
+        "small_objects": 482,
+        "medium_objects": 3520,
+        "large_objects": 3524,
+        "small_objects_percent": 6.404464522986979,
+        "mean_area_percent": 12.195272403757972,
+        "median_area_percent": 8.18334638965
+    },
+    "Class_3": {
+        "instances": 7552,
+        "unique_images": 5247,
+        "small_objects": 2747,
+        "medium_objects": 2903,
+        "large_objects": 1902,
+        "small_objects_percent": 36.37447033898305,
+        "mean_area_percent": 6.498262806676072,
+        "median_area_percent": 2.44694005555
+    },
+    "Class_4": {
+        "instances": 4628,
+        "unique_images": 2599,
+        "small_objects": 3161,
+        "medium_objects": 1310,
+        "large_objects": 157,
+        "small_objects_percent": 68.30164217804668,
+        "mean_area_percent": 1.546928654720592,
+        "median_area_percent": 0.5333523071
+    }
+}

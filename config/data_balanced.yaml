@@ -1,0 +1,11 @@
+path: C:/Projects/RoadDamageAI/datasets/RDD_BALANCED_V4
+train: train/images
+val: C:/Projects/RoadDamageAI/datasets/RDD_SPLIT/val/images
+test: C:/Projects/RoadDamageAI/datasets/RDD_SPLIT/test/images
+nc: 5
+names:
+  0: Class_0
+  1: Class_1
+  2: Class_2
+  3: Class_3
+  4: Class_4
