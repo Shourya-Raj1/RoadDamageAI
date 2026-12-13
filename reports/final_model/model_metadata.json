@@ -1,0 +1,37 @@
+{
+    "project": "RoadDamageAI",
+    "architecture": "YOLO11s",
+    "selected_version": "V3",
+    "training_epochs": 50,
+    "image_size": 640,
+    "number_of_classes": 5,
+    "class_names": {
+        "0": "Longitudinal Crack",
+        "1": "Transverse Crack",
+        "2": "Alligator Crack",
+        "3": "Other Road Damage",
+        "4": "Pothole"
+    },
+    "confidence_thresholds": {
+        "0": 0.25,
+        "1": 0.25,
+        "2": 0.25,
+        "3": 0.4,
+        "4": 0.2
+    },
+    "minimum_confidence": 0.2,
+    "validation_metrics": {
+        "precision_percent": 64.51,
+        "recall_percent": 57.28,
+        "mAP50_percent": 61.22,
+        "mAP50_95_percent": 33.65
+    },
+    "optimized_operating_metrics": {
+        "precision_percent": 66.667,
+        "recall_percent": 53.778,
+        "f1_percent": 59.533
+    },
+    "model_size_mb": 18.32,
+    "model_sha256": "aeacaf0f55baf9e1f140cb398133632659a91bb1f82e0650b84a44247393a397",
+    "test_evaluation_status": "Pending"
+}

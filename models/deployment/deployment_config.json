@@ -1,0 +1,38 @@
+{
+    "configuration": "YOLO26s_Standalone",
+    "image_size": 640,
+    "inference_confidence": 0.001,
+    "half": true,
+    "rect": false,
+    "nms_iou": 0.7,
+    "max_det": 300,
+    "confidence_thresholds": {
+        "0": 0.2,
+        "1": 0.35,
+        "2": 0.2,
+        "3": 0.2
+    },
+    "class_names": {
+        "0": "Longitudinal Crack",
+        "1": "Transverse Crack",
+        "2": "Alligator Crack",
+        "3": "Pothole"
+    },
+    "model26_path": "C:\\Projects\\RoadDamageAI\\models\\external\\yolo26s_distilled.pt",
+    "model11_path": "C:\\Projects\\RoadDamageAI\\models\\RoadDamageAI_Final.pt",
+    "model26_mapping": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "3": 3
+    },
+    "model11_mapping": {
+        "0": 0,
+        "1": 1,
+        "2": 2,
+        "4": 3
+    },
+    "wbf_iou": 0.55,
+    "wbf_weights": null,
+    "training_epochs": 0
+}
