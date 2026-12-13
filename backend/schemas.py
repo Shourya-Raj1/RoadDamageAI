@@ -15,6 +15,9 @@ class MediaCreate(BaseModel):
 
 class MediaResponse(MediaCreate):
 
+    file_hash: Optional[str] = None
+    processing_mode: Literal["unknown", "unprocessed", "real", "simulated"] = "unknown"
+
     id: int
     uploaded_at: datetime
 
@@ -40,6 +43,8 @@ class DetectionCreate(BaseModel):
 
     frame_timestamp: float = Field(default=0.0, ge=0)
 
+    track_id: Optional[int] = Field(default=None, ge=1)
+
     latitude: Optional[float] = Field(
         default=None, ge=-90, le=90
     )
@@ -50,6 +55,9 @@ class DetectionCreate(BaseModel):
 
 
 class DetectionResponse(DetectionCreate):
+
+    gps_source: Literal["real", "simulated", "unknown"]
+    location_verified: bool
 
     id: int
     detected_at: datetime
@@ -83,6 +91,8 @@ class SeverityResponse(SeverityCreate):
 
 class GPSCreate(BaseModel):
 
+    gps_source: Literal["real", "simulated", "unknown"] = "unknown"
+
     media_id: int
 
     timestamp: float = Field(ge=0)
@@ -97,6 +107,8 @@ class GPSCreate(BaseModel):
 
 
 class GPSResponse(GPSCreate):
+
+    location_verified: bool
 
     id: int
 
@@ -115,6 +127,8 @@ class SeverityCalculate(BaseModel):
 
 
 class GPSSynchronize(BaseModel):
+
+    gps_source: Literal["real", "simulated", "unknown"] = "real"
 
     detection_id: int = Field(gt=0)
 

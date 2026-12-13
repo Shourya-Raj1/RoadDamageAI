@@ -30,3 +30,28 @@ __pycache__/
 *.pt
 models/external/
 
+# Local testing and generated files
+samples/
+outputs/
+uploads/
+backup/
+datasets/
+runs/
+
+# Model weights and databases
+*.pt
+*.pt.zip
+*.db
+*.db-wal
+*.db-shm
+
+# Python environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Environment variables
+.env
+.env.*
+

@@ -1,6 +1,7 @@
 
 from pathlib import Path
 from uuid import uuid4
+import hashlib
 
 from fastapi import UploadFile, HTTPException
 
@@ -23,6 +24,24 @@ VIDEO_EXTENSIONS = {".mp4", ".avi", ".mov"}
 MAX_IMAGE_SIZE = 20 * 1024 * 1024
 
 MAX_VIDEO_SIZE = 200 * 1024 * 1024
+
+
+def calculate_file_hash(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def resolve_registered_file(value):
+    path = (BASE_DIR / value).resolve()
+    allowed = [(BASE_DIR / name).resolve() for name in ("uploads", "samples")]
+    if not any(path.is_relative_to(folder) for folder in allowed):
+        raise HTTPException(status_code=400, detail="File must be inside uploads or samples")
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="Media file not found")
+    return path
 
 
 async def save_uploaded_file(file: UploadFile):
@@ -55,6 +74,7 @@ async def save_uploaded_file(file: UploadFile):
     file_path = destination / unique_name
 
     total_size = 0
+    digest = hashlib.sha256()
 
     try:
 
@@ -71,6 +91,7 @@ async def save_uploaded_file(file: UploadFile):
                     )
 
                 buffer.write(chunk)
+                digest.update(chunk)
 
         if total_size == 0:
 
@@ -94,5 +115,6 @@ async def save_uploaded_file(file: UploadFile):
     return {
         "file_name": original_name,
         "file_type": file_type,
-        "file_path": relative_path.as_posix()
+        "file_path": relative_path.as_posix(),
+        "file_hash": digest.hexdigest()
     }

@@ -4,6 +4,8 @@ from sqlalchemy.orm import Session
 
 from backend.database import get_db
 from backend import models, schemas
+from sqlalchemy.exc import IntegrityError
+from backend.services.file_service import BASE_DIR, resolve_registered_file, calculate_file_hash, IMAGE_EXTENSIONS, VIDEO_EXTENSIONS
 
 
 router = APIRouter(
@@ -18,12 +20,28 @@ def create_media(
     db: Session = Depends(get_db)
 ):
 
-    media = models.Media(**data.model_dump())
-
-    db.add(media)
-    db.commit()
+    path = resolve_registered_file(data.file_path)
+    extension = path.suffix.lower()
+    allowed = IMAGE_EXTENSIONS if data.file_type == "image" else VIDEO_EXTENSIONS
+    if extension not in allowed or path.stat().st_size == 0:
+        raise HTTPException(status_code=400, detail="Invalid media file")
+    digest = calculate_file_hash(path)
+    existing = db.query(models.Media).filter(models.Media.file_hash == digest).order_by(models.Media.id).first()
+    if existing:
+        return existing
+    media = models.Media(file_name=data.file_name, file_type=data.file_type,
+                         file_path=path.relative_to(BASE_DIR).as_posix(),
+                         file_hash=digest, processing_mode="unprocessed")
+    try:
+        db.add(media)
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        existing = db.query(models.Media).filter(models.Media.file_hash == digest).order_by(models.Media.id).first()
+        if existing:
+            return existing
+        raise
     db.refresh(media)
-
     return media
 
 

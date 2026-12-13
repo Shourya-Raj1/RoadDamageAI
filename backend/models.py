@@ -1,7 +1,7 @@
 
 from sqlalchemy import (
     Column, Integer, String, Float,
-    ForeignKey, DateTime, JSON
+    ForeignKey, DateTime, JSON, Boolean, Index
 )
 
 from sqlalchemy.orm import relationship
@@ -15,6 +15,9 @@ from backend.database import Base
 class Media(Base):
 
     __tablename__ = "media"
+    __table_args__ = (
+        Index("uq_media_hash_mode", "file_hash", "processing_mode", unique=True),
+    )
 
     id = Column(Integer, primary_key=True, index=True)
 
@@ -23,6 +26,8 @@ class Media(Base):
     file_type = Column(String, nullable=False)
 
     file_path = Column(String, nullable=False)
+    file_hash = Column(String(64), nullable=True)
+    processing_mode = Column(String, nullable=False, default="unknown", server_default="unknown")
 
     uploaded_at = Column(
         DateTime,
@@ -70,6 +75,10 @@ class Detection(Base):
 
     longitude = Column(Float, nullable=True)
 
+    track_id = Column(Integer, nullable=True)
+    gps_source = Column(String, nullable=False, default="unknown", server_default="unknown")
+    location_verified = Column(Boolean, nullable=False, default=False, server_default="0")
+
     detected_at = Column(
         DateTime,
         server_default=func.now()
@@ -109,6 +118,9 @@ class GPSRecord(Base):
     longitude = Column(Float, nullable=False)
 
     accuracy = Column(Float, nullable=True)
+
+    gps_source = Column(String, nullable=False, default="unknown", server_default="unknown")
+    location_verified = Column(Boolean, nullable=False, default=False, server_default="0")
 
     media = relationship(
         "Media",

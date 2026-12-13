@@ -75,7 +75,8 @@ def synchronize_detection_gps(
         )
 
     records = db.query(models.GPSRecord).filter(
-        models.GPSRecord.media_id == detection.media_id
+        models.GPSRecord.media_id == detection.media_id,
+        models.GPSRecord.gps_source == data.gps_source
     ).order_by(
         models.GPSRecord.timestamp
     ).all()
@@ -109,6 +110,10 @@ def synchronize_detection_gps(
 
     detection.longitude = result["longitude"]
 
+    detection.gps_source = data.gps_source
+    # A timestamp match is not independent location verification.
+    detection.location_verified = False
+
     db.commit()
     db.refresh(detection)
 
@@ -117,6 +122,8 @@ def synchronize_detection_gps(
         "detection_id": detection.id,
         "media_id": detection.media_id,
         "damage_type": detection.damage_type,
+        "gps_source": detection.gps_source,
+        "location_verified": detection.location_verified,
         **result
     }
 

@@ -18,7 +18,8 @@ def get_map_detections(
     severity: Optional[
         Literal["Low", "Medium", "High"]
     ] = None,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    gps_source: Literal["real", "simulated"] = "real"
 ):
 
     query = db.query(
@@ -29,6 +30,7 @@ def get_map_detections(
         models.Detection.id ==
         models.Severity.detection_id
     ).filter(
+        models.Detection.gps_source == gps_source,
         models.Detection.latitude.isnot(None),
         models.Detection.longitude.isnot(None),
         models.Detection.latitude.between(-90, 90),
@@ -63,6 +65,13 @@ def get_map_detections(
                 "media_id": detection.media_id,
                 "damage_type": detection.damage_type,
                 "confidence": detection.confidence,
+                "track_id": detection.track_id,
+                "gps_source": detection.gps_source,
+                "location_verified": detection.location_verified,
+                "location_note": ("SIMULATED - NOT A REAL DAMAGE LOCATION"
+                                  if gps_source == "simulated" else
+                                  "Recorded GPS; exact damage location not independently verified"
+                                  if not detection.location_verified else "Independently verified"),
 
                 "severity_level": (
                     severity_data.severity_level
@@ -88,6 +97,9 @@ def get_map_detections(
 
     return {
         "type": "FeatureCollection",
+        "gps_source": gps_source,
+        "is_demo": gps_source == "simulated",
+        "warning": "SIMULATED LOCATIONS ONLY" if gps_source == "simulated" else None,
         "total_detections": len(features),
         "features": features
     }
@@ -95,7 +107,8 @@ def get_map_detections(
 
 @router.get("/statistics")
 def get_map_statistics(
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    gps_source: Literal["real", "simulated"] = "real"
 ):
 
     records = db.query(
@@ -106,6 +119,7 @@ def get_map_statistics(
         models.Detection.id ==
         models.Severity.detection_id
     ).filter(
+        models.Detection.gps_source == gps_source,
         models.Detection.latitude.isnot(None),
         models.Detection.longitude.isnot(None),
         models.Detection.latitude.between(-90, 90),
@@ -113,6 +127,9 @@ def get_map_statistics(
     ).all()
 
     statistics = {
+        "gps_source": gps_source,
+        "is_demo": gps_source == "simulated",
+        "warning": "SIMULATED LOCATIONS ONLY" if gps_source == "simulated" else None,
         "total_detections": len(records),
         "low": 0,
         "medium": 0,
