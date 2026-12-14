@@ -61,6 +61,9 @@ app.include_router(upload.router)
 
 app.include_router(geo_map.router)
 
+from backend.routes import process
+app.include_router(process.router)
+
 
 # Serve uploaded files
 
