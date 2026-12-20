@@ -55,3 +55,8 @@ __pycache__/
 .env
 .env.*
 
+
+# Frontend build and secrets
+frontend/dist/
+frontend_live/dist/
+.streamlit/secrets.toml

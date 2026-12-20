@@ -1,0 +1,10 @@
+{
+  "name": "RoadDamageAI-Frontend",
+  "description": "Road pavement damage detection, GPS mapping, severity analytics, and inspection reporting dashboard powered by FastAPI and YOLO26s.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
