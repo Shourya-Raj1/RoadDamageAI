@@ -161,6 +161,6 @@ FastAPI listens on `http://127.0.0.1:8000`. Vite forwards browser requests under
 | Map background is missing | Check internet access for map tiles. |
 | A repeated upload returns an earlier result | The app reuses results by file hash and GPS mode. Changing the sampling rate alone can reuse a previous inspection. |
 
-## Local data
+## Local datas
 
 SQLite stores inspection records in `backend/road_damage.db`. Uploaded media and generated files live in `uploads/` and `outputs/`. Keep these files, private GPS traces, model weights and environment secrets out of Git.
