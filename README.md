@@ -6,6 +6,14 @@ RoadDamageAI helps reviewers find potholes and cracks in road footage. Upload a 
 
 [Quick start](#quick-start) · [How it works](#how-it-works) · [Model evaluation](#model-evaluation) · [API](#api) · [Troubleshooting](#troubleshooting)
 
+## Team contributions
+
+| Contributor | Contributions |
+| --- | --- |
+| [Shourya Raj](https://github.com/Shourya-Raj1) | Evaluated the detection models, built the image and video processing pipeline, and integrated severity scoring, GPS mapping, SQLite, and FastAPI with the React app. |
+| [Mouly Sikdar](https://github.com/Mouly19) | Developed the React frontend for the inspection dashboard, image and video analysis, maps, and reports. She also contributed to the FastAPI backend. |
+
+
 > **Project status** — Local research prototype. The app requires a separate YOLO26s checkpoint. Simulated GPS is available for demos. Real GPS field validation is pending.
 
 ## Quick start
